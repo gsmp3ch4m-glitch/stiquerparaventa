@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Etiquetas de Precios - S/</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="main-layout">
+        <aside class="no-print side-panel">
+            <div class="controls">
+                <h1>Etiquetas Pro</h1>
+                <p>Configuración en tiempo real</p>
+
+                <div class="control-groups">
+                    <div class="control-group">
+                        <h3>Objetivo de Edición</h3>
+                        <div class="inputs">
+                            <label>Editar:
+                                <select id="edit-target">
+                                    <option value="all">Todas las etiquetas</option>
+                                    <!-- Options will be populated by JS -->
+                                </select>
+                            </label>
+                            <div class="action-buttons">
+                                <button id="apply-all" class="primary-btn">🔄 Reset Todo</button>
+                                <button id="clear-target" class="danger-btn">🧹 Vaciar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <h3>Modo de Etiqueta</h3>
+                        <div class="inputs row-layout">
+                            <label class="radio-label">
+                                <input type="radio" name="display-mode" value="price" checked> Precio
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="display-mode" value="features"> Características
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <h3>Contenido</h3>
+                        <div class="inputs">
+                            <label>Texto Superior: <input type="text" id="global-text" value="¡OFERTA!"></label>
+                            <div id="price-input-group">
+                                <label>Precio: <input type="text" id="global-price" value="9.90"></label>
+                            </div>
+                            <div id="features-input-group" style="display: none;">
+                                <label>Características (Enter para nuevo punto):
+                                    <textarea id="global-features" placeholder="Ej: . Algodón 100%"></textarea>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <h3>Configuración Grilla</h3>
+                        <div class="inputs">
+                            <label>Diseño:
+                                <select id="design-style">
+                                    <option value="star">Estrella (Explosión)</option>
+                                    <option value="classic">Clásico Rectangular</option>
+                                    <option value="badge">Placa Circular</option>
+                                    <option value="tag">Etiqueta</option>
+                                    <option value="ribbon">Cinta / Banner</option>
+                                </select>
+                            </label>
+                            <label>Anuncios por hoja:
+                                <select id="tags-count">
+                                    <option value="1">1 (Gigante)</option>
+                                    <option value="2">2 (Grandes)</option>
+                                    <option value="4">4 (Medianos)</option>
+                                    <option value="6">6</option>
+                                    <option value="8">8</option>
+                                    <option value="12">12</option>
+                                    <option value="15" selected>15 (Estándar)</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <h3>Estilos Visuales</h3>
+                        <div class="inputs">
+                            <label>Tamaño Texto: <input type="range" id="size-label" min="10" max="80"
+                                    value="14"></label>
+                            <label>Posición Vertical: <input type="range" id="label-y" min="-50" max="50"
+                                    value="0"></label>
+                            <label>Tamaño Precio: <input type="range" id="size-price" min="20" max="250"
+                                    value="48"></label>
+                            <label>Color Bordes: <input type="color" id="color-stroke" value="#000000"></label>
+                            <label>Color Texto: <input type="color" id="color-text" value="#000000"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="global-actions">
+                    <button onclick="window.print()" class="print-btn">🖨️ Imprimir A4</button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="preview-area">
+            <div class="a4-page">
+                <div class="tags-grid" id="tags-container">
+                    <!-- Tags will be generated here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
